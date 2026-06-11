@@ -1,0 +1,60 @@
+{% extends "base.html" %} {% block content %}
+<div class="card">
+  <div class="cardHead">
+    <h1>🏪Decisio — Assistant pour magasin</h1>
+    <p>
+      Cette application aide un magasin à prendre des décisions rapides :
+      <b>segmentation produit</b>, <b>prévision de demande</b>,
+      <b>alerte rupture</b> et <b>profil panier client</b>. Le but : des
+      recommandations simples, pas des résultats techniques.
+    </p>
+  </div>
+  <div class="cardBody">
+    <div class="grid2">
+      <div class="kpi">
+        <h3>🧩 Profil produit (segmentation)</h3>
+        <p>
+          On regroupe les produits qui se ressemblent pour lancer des promos
+          ciblées, bundles, ou ajuster le stock.
+        </p>
+        <a class="btn" href="{{ url_for('bo1_page') }}">Ouvrir </a>
+      </div>
+      <div class="kpi">
+        <h3>📈 Niveau de demande</h3>
+        <p>
+          On transforme la prévision en niveau :
+          <b>Faible / Moyen / Fort</b> pour décider la quantité à préparer.
+        </p>
+        <a class="btn" href="{{ url_for('bo2_page') }}">Ouvrir </a>
+      </div>
+      <div class="kpi">
+        <h3>⚠️ Risque de rupture</h3>
+        <p>
+          Un signal clair : <b>OK</b> ou <b>Attention</b>. Si risque, on
+          recommande réassort + éviter promo.
+        </p>
+        <a class="btn" href="{{ url_for('bo3_page') }}">Ouvrir </a>
+      </div>
+      <div class="kpi">
+        <h3>🛒 Taille de panier</h3>
+        <p>
+          On détecte un panier important pour déclencher fidélisation, service
+          premium, ou upsell.
+        </p>
+        <a class="btn" href="{{ url_for('bo4_page') }}">Ouvrir </a>
+      </div>
+    </div>
+
+    <div style="margin-top: 14px">
+      <a class="btn btnGhost" href="{{ url_for('dashboard') }}"
+        >📊 Aller au tableau de bord</a
+      >
+    </div>
+
+    <p class="help">
+      💡 Conseil : Commence par le tableau de bord, puis teste chaque module
+      avec des valeurs d’exemple.
+    </p>
+  </div>
+</div>
+{% endblock %}

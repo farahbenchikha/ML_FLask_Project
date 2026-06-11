@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or "SmartRetail" }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">D</div>
+          <div>
+            <div class="name">Decisio</div>
+            <div class="tagline">Assistant décision magasin</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a
+            class="navlink {% if active=='home' %}active{% endif %}"
+            href="{{ url_for('home') }}"
+            >🏠 Accueil</a
+          >
+
+          <div class="navsep"></div>
+          <div class="navtitle">Modules ML</div>
+
+          <a
+            class="navlink {% if active=='bo1' %}active{% endif %}"
+            href="{{ url_for('bo1_page') }}"
+            >🧩 Profil produit</a
+          >
+          <a
+            class="navlink {% if active=='bo2' %}active{% endif %}"
+            href="{{ url_for('bo2_page') }}"
+            >📈 Niveau de demande</a
+          >
+          <a
+            class="navlink {% if active=='bo3' %}active{% endif %}"
+            href="{{ url_for('bo3_page') }}"
+            >⚠️Risque rupture</a
+          >
+          <a
+            class="navlink {% if active=='bo4' %}active{% endif %}"
+            href="{{ url_for('bo4_page') }}"
+            >🛒 Taille panier</a
+          >
+        </nav>
+      </aside>
+
+      <main class="main">
+        {% block content %}{% endblock %}
+        <footer class="footer">© Decisio</footer>
+      </main>
+    </div>
+  </body>
+</html>

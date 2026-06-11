@@ -1,0 +1,159 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="card">
+  <div class="cardHead">
+    <h1>🛒Taille panier (Petite / Grande commande)</h1>
+    <p>
+      Objectif : détecter un <b>gros panier</b> pour activer fidélisation,
+      service premium, ou upsell. Résultat : panier standard / gros panier.
+    </p>
+  </div>
+
+  <div class="cardBody">
+    <div class="grid2">
+      <!-- FORM -->
+      <div class="kpi">
+        <h3>📝 Informations à saisir</h3>
+        <p>
+          • <b>Montant total</b> + <b>quantité</b> = signal principal <br />•
+          <b>Produits uniques</b> = diversité (achat multi-produits) <br />•
+          <b>Pays / heure / jour</b> = contexte (habitudes d’achat)
+        </p>
+
+        <form method="POST" style="margin-top: 12px">
+          <div class="formRow">
+            <label>Montant total</label
+            ><input
+              name="total_amount_bo4"
+              type="number"
+              step="0.01"
+              placeholder="ex : 180.50"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Quantité totale</label
+            ><input
+              name="total_quantity_bo4"
+              type="number"
+              step="1"
+              placeholder="ex : 65"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Produits uniques</label
+            ><input
+              name="unique_products_bo4"
+              type="number"
+              step="1"
+              placeholder="ex : 12"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Nombre de lignes</label
+            ><input
+              name="num_lines_bo4"
+              type="number"
+              step="1"
+              placeholder="ex : 18"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Pays</label
+            ><input
+              name="country_bo4"
+              type="text"
+              placeholder="United Kingdom"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Heure (0-23)</label
+            ><input
+              name="hour_bo4"
+              type="number"
+              step="1"
+              min="0"
+              max="23"
+              placeholder="ex : 14"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Jour (0=Lun … 6=Dim)</label
+            ><input
+              name="weekday_bo4"
+              type="number"
+              step="1"
+              min="0"
+              max="6"
+              placeholder="ex : 2"
+              required
+            />
+          </div>
+
+          <div class="actions">
+            <button class="primary" type="submit">🧾 Analyser le panier</button>
+            <button class="btnGhost" type="button" onclick="fillExampleBO4()">
+              ⚡ Exemple
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RESULT -->
+      <div class="kpi">
+        <h3>✅ Résultat + actions</h3>
+
+        {% if result %} {% set big = 'Grande commande' in result %}
+        <div style="margin-top: 10px; font-size: 18px; font-weight: 950">
+          {% if big %}🛒✨ Gros panier détecté{% else %}🧺 Panier standard{%
+          endif %}
+        </div>
+
+        <p class="help" style="margin-top: 8px">
+          {% if big %} Très bon client : fidélisation + service premium
+          conseillé. {% else %} Opportunité : augmenter le panier (cross-sell /
+          upsell). {% endif %}
+        </p>
+
+        <ul class="hintList">
+          {% if big %}
+          <li>Offrir code fidélité + message “merci” personnalisé</li>
+          <li>Proposer livraison express / suivi prioritaire</li>
+          <li>Recommander produits complémentaires premium</li>
+          {% else %}
+          <li>Proposer “ajouter 1 article pour livraison gratuite”</li>
+          <li>Cross-sell : accessoires / produits associés</li>
+          <li>Offre -5% dès X articles (incitation)</li>
+          {% endif %}
+        </ul>
+
+        <p class="help" style="opacity: 0.8">(Interne) {{ result }}</p>
+        {% else %}
+        <p class="help">
+          Remplis le formulaire puis clique “Analyser le panier”.
+        </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fillExampleBO4() {
+    document.querySelector('input[name="total_amount_bo4"]').value = 180.5;
+    document.querySelector('input[name="total_quantity_bo4"]').value = 65;
+    document.querySelector('input[name="unique_products_bo4"]').value = 12;
+    document.querySelector('input[name="num_lines_bo4"]').value = 18;
+    document.querySelector('input[name="country_bo4"]').value =
+      "United Kingdom";
+    document.querySelector('input[name="hour_bo4"]').value = 14;
+    document.querySelector('input[name="weekday_bo4"]').value = 2;
+  }
+</script>
+
+{% endblock %}

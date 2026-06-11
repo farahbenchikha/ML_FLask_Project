@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <div class="cardHead">
+    <h1>⚠️  Risque de rupture de stock</h1>
+    <p>
+      Objectif : détecter si un produit risque d’être en rupture la semaine prochaine.
+      Résultat simple : <b>OK</b> ou <b>Attention</b> + recommandations.
+    </p>
+  </div>
+
+  <div class="cardBody">
+    <div class="grid2">
+
+      <!-- FORM -->
+      <div class="kpi">
+        <h3>📝 Informations à saisir</h3>
+        <p>
+          • <b>Ventes récentes</b> + <b>stock</b> + <b>délai</b> sont les signaux principaux
+          <br>• <b>Promotion</b> peut augmenter la demande
+          <br>• <b>Catégorie / Saison</b> aident le modèle
+        </p>
+
+        <form method="POST" style="margin-top:12px;">
+          <div class="formRow"><label>Semaine</label><input name="week_bo3" type="number" step="1" placeholder="ex : 12" required></div>
+          <div class="formRow"><label>Prix</label><input name="price_bo3" type="number" step="0.01" placeholder="ex : 20" required></div>
+          <div class="formRow"><label>Prix concurrent</label><input name="competitor_price_bo3" type="number" step="0.01" placeholder="ex : 22" required></div>
+          <div class="formRow"><label>Ventes récentes</label><input name="sales_quantity_bo3" type="number" step="1" placeholder="ex : 40" required></div>
+          <div class="formRow"><label>Stock actuel</label><input name="stock_level_bo3" type="number" step="1" placeholder="ex : 30" required></div>
+          <div class="formRow"><label>Délai fournisseur</label><input name="supplier_delay_bo3" type="number" step="1" placeholder="ex : 4" required></div>
+          <div class="formRow"><label>Taux de retour</label><input name="return_rate_bo3" type="number" step="0.01" placeholder="ex : 0.04" required></div>
+          <div class="formRow"><label>Catégorie</label><input name="category_bo3" type="text" placeholder="ex : Electronics" required></div>
+          <div class="formRow"><label>Saison</label><input name="season_bo3" type="text" placeholder="ex : Winter" required></div>
+          <div class="formRow">
+            <label>Promotion</label>
+            <select name="promotion_bo3">
+              <option value="0">Non</option>
+              <option value="1">Oui</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button class="primary" type="submit">🚨 Vérifier le risque</button>
+            <button class="btnGhost" type="button" onclick="fillExampleBO3()">⚡ Exemple</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RESULT -->
+      <div class="kpi">
+        <h3>✅ Résultat + actions</h3>
+
+        {% if result %}
+          {% set risk = 'Rupture probable' in result %}
+          <div style="margin-top:10px; font-size:18px; font-weight:950;">
+            {% if risk %}⚠️ Attention : risque de rupture{% else %}✅ OK : stock acceptable{% endif %}
+          </div>
+
+          <p class="help" style="margin-top:8px;">
+            {% if risk %}
+              Recommandation : agir maintenant (réassort) + éviter une grosse promo.
+            {% else %}
+              Pas de signal fort. Continuer le suivi normal.
+            {% endif %}
+          </p>
+
+          <ul class="hintList">
+            {% if risk %}
+              <li>Réapprovisionnement prioritaire + valider délai fournisseur</li>
+              <li>Limiter promotions agressives (demande ↑)</li>
+              <li>Proposer des alternatives similaires sur le site</li>
+            {% else %}
+              <li>Suivi hebdomadaire du stock</li>
+              <li>Promo possible si stock confortable</li>
+              <li>Optimiser fiche produit pour convertir</li>
+            {% endif %}
+          </ul>
+
+          <p class="help" style="opacity:.8;">(Interne) {{ result }}</p>
+        {% else %}
+          <p class="help">Remplis le formulaire puis clique “Vérifier le risque”.</p>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function fillExampleBO3(){
+  document.querySelector('input[name="week_bo3"]').value = 12;
+  document.querySelector('input[name="price_bo3"]').value = 20;
+  document.querySelector('input[name="competitor_price_bo3"]').value = 22;
+  document.querySelector('input[name="sales_quantity_bo3"]').value = 40;
+  document.querySelector('input[name="stock_level_bo3"]').value = 30;
+  document.querySelector('input[name="supplier_delay_bo3"]').value = 4;
+  document.querySelector('input[name="return_rate_bo3"]').value = 0.04;
+  document.querySelector('input[name="category_bo3"]').value = "Electronics";
+  document.querySelector('input[name="season_bo3"]').value = "Winter";
+  document.querySelector('select[name="promotion_bo3"]').value = "1";
+}
+</script>
+
+{% endblock %}

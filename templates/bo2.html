@@ -1,0 +1,156 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="card">
+  <div class="cardHead">
+    <h1>📈 Niveau de demande (Prévision ventes)</h1>
+    <p>
+      Objectif : transformer la prédiction en un niveau simple (<b
+        >Faible / Moyen / Fort</b
+      >) pour aider à décider le stock et la mise en avant.
+    </p>
+  </div>
+
+  <div class="cardBody">
+    <div class="grid2">
+      <!-- FORM -->
+      <div class="kpi">
+        <h3>📝 Informations à saisir</h3>
+        <p>
+          • <b>Semaine</b> : numéro de semaine <br />• <b>Stock</b> : stock
+          actuel <br />• <b>Promotion</b> : Oui/Non <br />•
+          <b>Prix concurrent</b> : prix chez le concurrent <br />•
+          <b>Délai fournisseur</b> : jours <br />• <b>Taux de retour</b> : 0.03
+          = 3%
+        </p>
+
+        <form method="POST" style="margin-top: 12px">
+          <div class="formRow">
+            <label>Semaine</label
+            ><input
+              name="week"
+              type="number"
+              step="1"
+              placeholder="ex : 12"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Stock actuel</label
+            ><input
+              name="stock_level_bo2"
+              type="number"
+              step="1"
+              placeholder="ex : 80"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Promotion</label>
+            <select name="promotion_bo2">
+              <option value="0">Non</option>
+              <option value="1">Oui</option>
+            </select>
+          </div>
+          <div class="formRow">
+            <label>Prix concurrent</label
+            ><input
+              name="competitor_price_bo2"
+              type="number"
+              step="0.01"
+              placeholder="ex : 19.99"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Délai fournisseur (jours)</label
+            ><input
+              name="supplier_delay_bo2"
+              type="number"
+              step="1"
+              placeholder="ex : 3"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Taux de retour</label
+            ><input
+              name="return_rate_bo2"
+              type="number"
+              step="0.01"
+              placeholder="ex : 0.03"
+              required
+            />
+          </div>
+
+          <div class="actions">
+            <button class="primary" type="submit">📊 Obtenir le niveau</button>
+            <button class="btnGhost" type="button" onclick="fillExampleBO2()">
+              ⚡ Exemple
+            </button>
+          </div>
+          <p class="help">
+            Le résultat affichera un niveau + actions marketing/stock.
+          </p>
+        </form>
+      </div>
+
+      <!-- RESULT -->
+      <div class="kpi">
+        <h3>✅ Résultat opérationnel</h3>
+
+        {% if result %} {% set raw = (result.split('=')[-1] | float) %} {% set
+        level = 'Moyenne' %} {% if raw < 25 %} {% set level = 'Faible' %} {%
+        elif raw >= 70 %} {% set level = 'Forte' %} {% endif %}
+
+        <div style="margin-top: 10px; font-size: 18px; font-weight: 950">
+          {% if level == 'Forte' %}🔥 Demande forte {% elif level == 'Moyenne'
+          %}📈 Demande moyenne {% else %}🌿 Demande faible{% endif %}
+        </div>
+
+        <p class="help" style="margin-top: 8px">
+          {% if level == 'Forte' %} Préparez davantage de stock et boostez la
+          visibilité : période favorable. {% elif level == 'Moyenne' %} Demande
+          stable : maintenir le stock + tester promo légère. {% else %} Demande
+          faible : privilégier ciblage niche + améliorer fiche produit. {% endif
+          %}
+        </p>
+
+        <ul class="hintList">
+          {% if level == 'Forte' %}
+          <li>Mettre en avant (homepage / top ventes)</li>
+          <li>Bundle produit + accessoire</li>
+          <li>Réapprovisionnement plus tôt (délai fournisseur)</li>
+          {% elif level == 'Moyenne' %}
+          <li>Promo douce (-5%) ou livraison offerte</li>
+          <li>Retargeting panier abandonné</li>
+          <li>Stock “confort” + suivi hebdomadaire</li>
+          {% else %}
+          <li>Campagne ciblée (audience spécifique)</li>
+          <li>SEO + contenu (guide / blog)</li>
+          <li>Éviter surstock (rotation lente)</li>
+          {% endif %}
+        </ul>
+
+        <p class="help" style="opacity: 0.8">(Interne) {{ result }}</p>
+        {% else %}
+        <p class="help">
+          Remplis le formulaire puis clique “Obtenir le niveau”.
+        </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fillExampleBO2() {
+    document.querySelector('input[name="week"]').value = 12;
+    document.querySelector('input[name="stock_level_bo2"]').value = 80;
+    document.querySelector('select[name="promotion_bo2"]').value = "1";
+    document.querySelector('input[name="competitor_price_bo2"]').value = 19.99;
+    document.querySelector('input[name="supplier_delay_bo2"]').value = 3;
+    document.querySelector('input[name="return_rate_bo2"]').value = 0.03;
+  }
+</script>
+
+{% endblock %}

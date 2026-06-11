@@ -1,0 +1,175 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="card">
+  <div class="cardHead">
+    <h1>🧩 Profil produit </h1>
+    <p>
+      Objectif : classer un produit dans un <b>profil marketing</b> (produit
+      star, sensible au prix, à risque, niche) pour déclencher des actions
+      simples (promo, bundle, mise en avant, optimisation retours).
+    </p>
+  </div>
+
+  <div class="cardBody">
+    <div class="grid2">
+      <!-- FORM -->
+      <div class="kpi">
+        <h3>📝 Saisir les informations (features)</h3>
+        <p>
+          Chaque champ est expliqué “magasin” :
+          <br />• <b>Prix</b> = prix du produit <br />• <b>Prix concurrent</b> =
+          prix moyen chez un concurrent <br />• <b>Stock</b> = quantité dispo
+          <br />• <b>Ventes récentes</b> = quantité vendue (dernière période)
+          <br />• <b>Délai fournisseur</b> = jours d’attente <br />•
+          <b>Taux de retour</b> = 0.05 = 5%
+        </p>
+
+        <form method="POST" style="margin-top: 12px">
+          <div class="formRow">
+            <label>Prix (DT)</label
+            ><input
+              name="price"
+              type="number"
+              step="0.01"
+              placeholder="ex : 20.00"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Prix concurrent (DT)</label
+            ><input
+              name="competitor_price"
+              type="number"
+              step="0.01"
+              placeholder="ex : 22.00"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Stock disponible (unités)</label
+            ><input
+              name="stock_level"
+              type="number"
+              step="1"
+              placeholder="ex : 120"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Ventes récentes (unités)</label
+            ><input
+              name="sales_quantity"
+              type="number"
+              step="1"
+              placeholder="ex : 35"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Délai fournisseur (jours)</label
+            ><input
+              name="supplier_delay"
+              type="number"
+              step="1"
+              placeholder="ex : 2"
+              required
+            />
+          </div>
+          <div class="formRow">
+            <label>Taux de retour (0 à 1)</label
+            ><input
+              name="return_rate"
+              type="number"
+              step="0.01"
+              placeholder="ex : 0.05"
+              required
+            />
+          </div>
+
+          <div class="actions">
+            <button class="primary" type="submit">📌 Générer le profil</button>
+            <button class="btnGhost" type="button" onclick="fillExampleBO1()">
+              ⚡ Exemple
+            </button>
+          </div>
+          <p class="help">
+            Le résultat sera affiché sous forme “profil + actions marketing”.
+          </p>
+        </form>
+      </div>
+
+      <!-- RESULT -->
+      <div class="kpi">
+        <h3>✅ Résultat + conseils</h3>
+
+        {% if result %} {% set is_outlier = 'Outlier' in result %} {% set
+        cluster_id = '' %} {% if (not is_outlier) %} {% set cluster_id =
+        (result.split('=')[-1] | trim) %} {% endif %} {# Personas simples #} {%
+        set persona = "Profil standard" %} {% set advice = [ "Mettre en avant
+        sur la page catégorie", "Activer la recommandation 'produits
+        similaires'", "Tester un coupon léger (-5%)" ] %} {% if cluster_id ==
+        '0' %} {% set persona = "Produit star (fort potentiel)" %} {% set advice
+        = [ "Mise en avant homepage + badge 'Top ventes'", "Bundle : produit +
+        accessoire", "Email/SMS 'Best sellers' (ciblage large)" ] %} {% elif
+        cluster_id == '1' %} {% set persona = "Produit sensible au prix" %} {%
+        set advice = [ "Promo flash 24–48h (limiter la marge)", "Badge 'Meilleur
+        prix' + comparaison concurrent", "Retargeting panier abandonné" ] %} {%
+        elif cluster_id == '2' %} {% set persona = "Produit à risque
+        (retours/satisfaction)" %} {% set advice = [ "Améliorer fiche produit
+        (photos, description, guide)", "Ajouter FAQ + avis clients pour
+        rassurer", "Proposer garantie/SAV clair" ] %} {% elif cluster_id == '3'
+        %} {% set persona = "Produit niche / faible rotation" %} {% set advice =
+        [ "Ciblage audience spécifique (centres d’intérêt)", "SEO : mots-clés +
+        contenu (blog / guide)", "Cross-sell : proposer en complément" ] %} {%
+        endif %}
+
+        <div style="margin-top: 10px">
+          <div class="pill" style="border-color: rgba(255, 255, 255, 0.18)">
+            Décision
+          </div>
+          <div style="margin-top: 8px; font-weight: 950; font-size: 18px">
+            {% if is_outlier %}🧪 Produit atypique (à surveiller){% else %}🧩 {{
+            persona }}{% endif %}
+          </div>
+
+          <p class="help" style="margin-top: 8px">
+            {% if is_outlier %} Ce produit ne ressemble pas aux autres : analyse
+            spécifique recommandée (positionnement, prix, retours). {% else %}
+            Stratégie recommandée pour ce profil : {% endif %}
+          </p>
+
+          <ul class="hintList">
+            <li>{{ advice[0] }}</li>
+            <li>{{ advice[1] }}</li>
+            <li>{{ advice[2] }}</li>
+          </ul>
+
+          <p class="help" style="margin-top: 10px">
+            💡 Objectif : rendre la décision simple pour le manager du magasin.
+          </p>
+
+          <p class="help" style="opacity: 0.8">(Interne) {{ result }}</p>
+        </div>
+
+        {% else %}
+        <p class="help">
+          Saisis les informations à gauche puis clique sur “Générer le profil”.
+        </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fillExampleBO1() {
+    document.querySelector('input[name="price"]').value = 20;
+    document.querySelector('input[name="competitor_price"]').value = 22;
+    document.querySelector('input[name="stock_level"]').value = 120;
+    document.querySelector('input[name="sales_quantity"]').value = 35;
+    document.querySelector('input[name="supplier_delay"]').value = 2;
+    document.querySelector('input[name="return_rate"]').value = 0.05;
+  }
+</script>
+
+{% endblock %}
